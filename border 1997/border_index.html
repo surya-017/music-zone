@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Border All Songs - Music Zone</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:rgb(13,24,23);
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    height: 65px;
+    width: 100%;
+    background: rgb(9, 17, 20);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    color: #1ed760;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home {
+    color: white;
+    text-decoration: none;
+}
+
+.home:hover {
+    color: #1ed760;
+}
+
+/* MAIN */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px 20px;
+}
+
+/* PLAYLIST TOP */
+.playlist-header{
+    display:flex;
+    align-items:flex-end;
+    gap:30px;
+    padding:30px;
+    border-radius:15px;
+    background:linear-gradient(180deg,#315b45,#14221d);
+}
+
+.playlist-header img{
+    width:230px;
+    height:230px;
+    object-fit:cover;
+    border-radius:8px;
+    box-shadow:0 8px 25px #0008;
+}
+
+.playlist-details{
+    flex:1;
+}
+
+.playlist-details .type{
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.playlist-details h1{
+    font-size:45px;
+    margin-bottom:12px;
+}
+
+.playlist-details p{
+    color:#ddd;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.playlist-details .owner{
+    font-weight:bold;
+    color:white;
+}
+
+/* BUTTONS */
+.buttons{
+    margin-top:20px;
+    display:flex;
+    gap:12px;
+}
+
+.play-btn{
+    background:#1ed760;
+    color:black;
+    border:0;
+    border-radius:30px;
+    padding:13px 28px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.shuffle-btn{
+    background:#263b34;
+    color:white;
+    border:0;
+    border-radius:30px;
+    padding:13px 25px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* SONG LIST */
+.song-heading{
+    margin:35px 0 18px;
+    font-size:23px;
+}
+
+.song{
+    display:flex;
+    align-items:center;
+    gap:17px;
+    padding:12px 15px;
+    border-radius:9px;
+    text-decoration:none;
+    color:white;
+    transition:.2s;
+}
+
+.song:hover{
+    background:#ffffff18;
+}
+
+.song-number{
+    width:22px;
+    color:#aaa;
+    font-size:15px;
+}
+
+.song img{
+    width:55px;
+    height:55px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+.song-info{
+    flex:1;
+}
+
+.song-info h3{
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+.song-info p{
+    color:#aaa;
+    font-size:13px;
+}
+
+.song-play{
+    color:#1ed760;
+    font-size:20px;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    color:#888;
+    padding:35px 10px;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+    .playlist-header{
+        flex-direction:column;
+        align-items:flex-start;
+        padding:20px;
+    }
+
+    .playlist-header img{
+        width:100%;
+        height:auto;
+        aspect-ratio:1/1;
+    }
+
+    .playlist-details h1{
+        font-size:32px;
+    }
+
+    .song{
+        gap:12px;
+        padding:12px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="/index.html" class="logo">♫ Music Zone</a>
+    <a href="/index.html" class="home">Home</a>
+</nav>
+
+<div class="container">
+
+    <!-- PLAYLIST IMAGE AND DETAILS -->
+    <div class="playlist-header">
+
+        <img src="border_music/Border.jpg" alt="Border Album Cover">
+
+        <div class="playlist-details">
+
+            <h1>Border All Songs</h1>
+
+            <p class="owner">
+                ♫ Music Zone • 5 Songs
+            </p>
+
+            <div class="buttons">
+
+                <a href="border_music1.html">
+                    <button class="play-btn">▶ Play</button>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SONGS -->
+    <h2 class="song-heading">Songs</h2>
+
+    <div class="song-list">
+
+        <a href="border_music1.html" class="song">
+            <img src="border_music/Border.jpg" alt="">
+            <div class="song-info">
+                <h3>To Chalun</h3>
+                <p>Roop Kumar Rathod</p>
+            </div>
+            <span class="song-play">▶</span>
+        </a>
+
+        <a href="border_music2.html" class="song">
+            <img src="border_music/Border.jpg" alt="">
+            <div class="song-info">
+                <h3>Sandese Aate Hain</h3>
+                <p>Sonu Nigam</p>
+            </div>
+            <span class="song-play">▶</span>
+        </a>
+
+        <a href="border_music3.html" class="song">
+            <img src="border_music/Border.jpg" alt="">
+            <div class="song-info">
+                <h3>Mere Dushman Mere Bhai</h3>
+                <p>Hariharan</p>
+            </div>
+            <span class="song-play">▶</span>
+        </a>
+
+        <a href="border_music4.html" class="song">
+            <img src="border_music/Border.jpg" alt="">
+            <div class="song-info">
+                <h3>Hindustan Hindustan</h3>
+                <p>Shankar Mahadevan</p>
+            </div>
+            <span class="song-play">▶</span>
+        </a>
+
+        <a href="border_music5.html" class="song">
+            <img src="border_music/Border.jpg" alt="">
+            <div class="song-info">
+                <h3>Hamen Jab Se Mohabbat Ho Gayi Hai</h3>
+                <p>Alka Yagnik</p>
+            </div>
+            <span class="song-play">▶</span>
+        </a>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    Enjoy Your Music ♫
+</div>
+
+</body>
+</html>

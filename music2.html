@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Zone - Ji Ji Re Ji</title>
+    <link rel="stylesheet" href="music1css.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo">♫ Music Zone</a>
+    <a href="index.html" class="home">Home</a>
+</nav>
+
+<div class="player">
+
+    <div class="top-text">NOW PLAYING</div>
+
+    <div class="album">
+        <img src="jpg/ji-ji-re-ji-eetha-500-500.jpg" alt="Ji Ji Re Ji">
+    </div>
+
+    <div class="song-info">
+        <div>
+            <h2>Ji Ji Re Ji</h2>
+            <p>Shreya Ghoshal</p>
+        </div>
+        <span class="heart">♥</span>
+    </div>
+
+    <audio id="audio" preload="metadata">
+        <source src="music/Ji Ji Re Ji Eetha 320 Kbps.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="progress-area">
+        <input type="range" id="progress" min="0" max="100" value="0" step="0.1">
+
+        <div class="time">
+            <span id="current">0:00</span>
+            <span id="duration">0:00</span>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="backward" title="Previous Song">⏮</button>
+        <button id="play" class="play-btn">▶</button>
+        <button id="forward" title="Next Song">⏭</button>
+    </div>
+
+    <div class="volume">
+        <span>🔈</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="1">
+        <span>🔊</span>
+    </div>
+
+    <div class="footer">Enjoy Your Music ♫</div>
+
+</div>
+
+<script>
+
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("play");
+const progress = document.getElementById("progress");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+const volume = document.getElementById("volume");
+
+let currentSong = 2;
+let isSeeking = false;
+
+// Time Format
+function formatTime(seconds) {
+    if (!Number.isFinite(seconds)) return "0:00";
+
+    let minutes = Math.floor(seconds / 60);
+    let secs = Math.floor(seconds % 60);
+
+    return minutes + ":" + String(secs).padStart(2, "0");
+}
+
+// Play and Pause
+playBtn.addEventListener("click", () => {
+    if (audio.paused) {
+        audio.play().catch(() => {
+            alert("MP3 file ka path check karein.");
+        });
+    } else {
+        audio.pause();
+    }
+});
+
+audio.addEventListener("play", () => {
+    playBtn.textContent = "Ⅱ";
+});
+
+audio.addEventListener("pause", () => {
+    playBtn.textContent = "▶";
+});
+
+// Song Duration
+audio.addEventListener("loadedmetadata", () => {
+    progress.max = audio.duration;
+    progress.value = 0;
+    duration.textContent = formatTime(audio.duration);
+});
+
+// Update Progress
+audio.addEventListener("timeupdate", () => {
+    if (!isSeeking) {
+        progress.value = audio.currentTime;
+        current.textContent = formatTime(audio.currentTime);
+    }
+});
+
+
+// Page load hone par autoplay try karo
+window.addEventListener("load", function () {
+    audio.play().then(() => {
+        playBtn.innerHTML = "⏸";
+    }).catch(() => {
+        playBtn.innerHTML = "▶";
+        console.log("Browser ne autoplay block kar diya.");
+    });
+});
+
+// Seek Song
+progress.addEventListener("input", () => {
+    isSeeking = true;
+    current.textContent = formatTime(Number(progress.value));
+});
+
+progress.addEventListener("change", () => {
+    if (Number.isFinite(audio.duration)) {
+        audio.currentTime = Number(progress.value);
+    }
+    isSeeking = false;
+});
+
+// Volume
+volume.addEventListener("input", () => {
+    audio.volume = Number(volume.value);
+});
+
+// Previous Song
+document.getElementById("backward").addEventListener("click", () => {
+    if (currentSong > 1) {
+        window.location.href = "music" + (currentSong - 1) + ".html";
+    }
+});
+
+// Next Song
+document.getElementById("forward").addEventListener("click", () => {
+    if (currentSong < 50) {
+        window.location.href = "music" + (currentSong + 1) + ".html";
+    }
+});
+
+// Automatic Next Song
+audio.addEventListener("ended", () => {
+    if (currentSong < 50) {
+        window.location.href = "music" + (currentSong + 1) + ".html";
+    } else {
+        playBtn.textContent = "▶";
+        progress.value = 0;
+    }
+});
+
+// Audio Error
+audio.addEventListener("error", () => {
+    console.error("Audio file could not be loaded. Check MP3 path.");
+});
+
+</script>
+
+</body>
+</html>

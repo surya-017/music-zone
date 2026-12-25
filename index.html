@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Zone</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Spotify-style horizontal playlist scrolling */
+        .playlist-grid {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+            gap: 18px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 8px 4px 18px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #1ed760 #172421;
+            -webkit-overflow-scrolling: touch;
+        }
+        .playlist-grid::-webkit-scrollbar { height: 8px; }
+        .playlist-grid::-webkit-scrollbar-track {
+            background: #172421;
+            border-radius: 10px;
+        }
+        .playlist-grid::-webkit-scrollbar-thumb {
+            background: #1ed760;
+            border-radius: 10px;
+        }
+        .playlist {
+            flex: 0 0 210px;
+            min-width: 210px;
+            cursor: pointer;
+        }
+        .playlist img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+        @media (max-width: 600px) {
+            .playlist {
+                flex-basis: 165px;
+                min-width: 165px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">♫ Music Zone</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#playlists">Playlists</a>
+            <a href="#songs">Songs</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Discover Music</h1>
+        <p class="subtitle">Listen to your favourite songs</p>
+
+        <input type="text" id="search" placeholder="Search songs...">
+
+        <section id="playlists">
+            <h2>Your Playlists</h2>
+            <div class="playlist-grid">
+                <div class="playlist" onclick="showPlaylist('haryanvi')">
+                    <img src="jpg/haryanvi_cover_no_logo.png">
+                    <h3>Haryanvi Songs</h3>
+                    <p>Best Haryanvi music</p>
+                </div>
+                <div class="playlist" onclick="showPlaylist('punjabi')">
+                    <img src="jpg/punjabi_cover_no_logo.png">
+                    <h3>Punjabi Songs</h3>
+                    <p>Latest Punjabi hits</p>
+                </div>
+                <div class="playlist" onclick="showPlaylist('bollywood')">
+                    <img src="jpg/bollywood_songs_photo_cover.png">
+                    <h3>Bollywood Songs</h3>
+                    <p>Bollywood favourites</p>
+                </div>
+                <div class="playlist" onclick="showPlaylist('sad')">
+                    <img src="jpg/sad_songs_anime_cover.png">
+                    <h3>Sad Songs</h3>
+                    <p>Heart touching songs</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="movies-playlists">
+            <h2>Movies Songs</h2>
+            <div class="playlist-grid">
+                <a href="dhurandhar/dhurandhar_index.html" class="playlist">
+                    <img src="dhurandhar/Dhurandhar_music/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <h3>Dhurandhar The Revenge</h3>
+                    <p>All Dhurandhar music</p>
+                </a>
+
+                <a href="border 1997/border_index.html" class="playlist">
+                    <img src="border 1997/border_music/Border.jpg">
+                    <h3>Border</h3>
+                    <p>All Border music</p>
+                </a>
+
+                <a href="saiyaara/saiyaara_index.html" class="playlist">
+                    <img src="saiyaara/saiyaara_jpg/saiyaara_image _main.jpg">
+                    <h3>Saiyaara</h3>
+                    <p>All Saiyaara music</p>
+                </a>
+            </div>
+        </section>
+        
+
+        <section id="songs">
+            <h2 id="playlist-title">Latest Release</h2>
+            <div class="song-list" id="song-list">
+
+                <a href="music1.html" class="song" data-category="bollywood">
+                    <img src="jpg/daddy-cool-king-500-500.jpg">
+                    <div class="song-info"><h3>Daddy Cool</h3><p>Arijit Singh</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music2.html" class="song" data-category="bollywood">
+                    <img src="jpg/ji-ji-re-ji-eetha-500-500.jpg">
+                    <div class="song-info"><h3>Ji Ji Re Ji</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music3.html" class="song" data-category="sad">
+                    <img src="jpg/tu-mil-jaaye-king-500-500.jpg">
+                    <div class="song-info"><h3>Tu Mil Jaaye</h3><p>Arijit Singh</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music4.html" class="song" data-category="bollywood">
+                    <img src="jpg/jhumka-patola-yeh-prem-mol-liya-500-500.jpg">
+                    <div class="song-info"><h3>Jhumka Patola</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music5.html" class="song" data-category="sad">
+                    <img src="jpg/do-din-ki-zindagi-gunmaaster-g9-500-500.jpg">
+                    <div class="song-info"><h3>Do Din Ki Zindagi</h3><p>Vishal Mishra</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music6.html" class="song" data-category="sad">
+                    <img src="jpg/choozay-udta-teer-500-500.jpg">
+                    <div class="song-info"><h3>Choozay</h3><p>Emiway Bantai</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music7.html" class="song" data-category="sad">
+                    <img src="jpg/bhootni-ka-udta-teer-500-500.jpg">
+                    <div class="song-info"><h3>Bhootni Ka</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music8.html" class="song" data-category="sad">
+                    <img src="jpg/Shree-Hanuman-Chalisa-From-Ramayana-Hindi-2026-20261105181326-500x500.jpg">
+                    <div class="song-info"><h3>Shree Hanuman Chalisa</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music9.html" class="song" data-category="sad">
+                    <img src="jpg/Sindoor-Se-From-Eetha-Hindi-2026-20261127162249-500x500.jpg">
+                    <div class="song-info"><h3>Sindoor Se</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music10.html" class="song" data-category="haryanvi">
+                    <img src="jpg/Kya-Baat-Hai-Haryanvi-2026-20261104140712-500x500.jpg">
+                    <div class="song-info"><h3>Kya Baat Hai</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music11.html" class="song" data-category="haryanvi">
+                    <img src="jpg/60-Lakh-Unknown-2026-20261105133301-500x500.jpg">
+                    <div class="song-info"><h3>60 Lakh</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music12.html" class="song" data-category="haryanvi">
+                    <img src="jpg/Mexico-Unknown-2026-20261113213906-500x500.jpg">
+                    <div class="song-info"><h3>Mexico</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music13.html" class="song" data-category="haryanvi">
+                    <img src="jpg/Diamond-Haryanvi-2026-20261126161121-500x500.jpg">
+                    <div class="song-info"><h3>Diamond</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music14.html" class="song" data-category="haryanvi">
+                    <img src="jpg/Tedi-Medi-Haryanvi-2026-20261116133327-500x500.jpg">
+                    <div class="song-info"><h3>Tedi Medi</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music15.html" class="song" data-category="haryanvi">
+                    <img src="jpg/images (2).jpeg">
+                    <div class="song-info"><h3>Kaise Ho</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music16.html" class="song" data-category="haryanvi">
+                    <img src="jpg/images.jpeg">
+                    <div class="song-info"><h3>KAHA SE</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music17.html" class="song" data-category="haryanvi">
+                    <img src="jpg/images (1).jpeg">
+                    <div class="song-info"><h3>Chill</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+
+                <a href="music18.html" class="song" data-category="haryanvi">
+                    <img src="jpg/images (3).jpeg">
+                    <div class="song-info"><h3>80 Lakh</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music19.html" class="song" data-category="haryanvi">
+                    <img src="jpg/images (4).jpeg">
+                    <div class="song-info"><h3>KABZE</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music20.html" class="song" data-category="haryanvi">
+                    <img src="jpg/images (5).jpeg">
+                    <div class="song-info"><h3>Hopeless</h3><p>Kaka</p></div>
+                    <span class="play">▶</span>
+                </a>
+
+                <a href="music21.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/images (6).jpeg">
+                    <div class="song-info"><h3>Dhurandhar The Revenge</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music22.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Aakhri Ishq</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music23.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/images (7).jpeg">
+                    <div class="song-info"><h3>Lutt Le Gaya</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music24.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Kanhaiyya</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music25.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Ez Ez</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music26.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Destiny</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music27.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Didi</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music28.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Hum Pyaar Karne Wale</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music29.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Jaan Se Guzarte Hain</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music30.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Jaiye Sajana</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music31.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Main Aur Tu</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music32.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Move</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music33.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Naal Nachna</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music34.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Phir Se</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music35.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Ramba Ho</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music36.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Rang De Lal</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music37.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Tere Ishq Ne</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music38.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Vaari Jaavan</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music39.html" class="song" data-category="Dhurandhar">
+                    <img src="jpg/Dhurandhar-Title-Track-From-Dhurandhar-Hindi-2025-20251203114226-500x500.jpg">
+                    <div class="song-info"><h3>Wild Ride</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+
+                <a href="music40.html" class="song" data-category="punjabi">
+                    <img src="jpg/Miss-Universe-Punjabi-2026-20261123133203-500x500.jpg">
+                    <div class="song-info"><h3>Miss Universe</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music41.html" class="song" data-category="punjabi">
+                    <img src="jpg/Dream-Girl-Punjabi-2026-20261127224504-500x500.jpg">
+                    <div class="song-info"><h3>Dream Girl</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music42.html" class="song" data-category="punjabi">
+                    <img src="jpg/TAKEYA-E-NI-Punjabi-2026-20261123193619-500x500.jpg">
+                    <div class="song-info"><h3>TAKEYA E NI</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music43.html" class="song" data-category="punjabi">
+                    <img src="jpg/Area-51-Punjabi-2026-20261127144141-500x500.jpg">
+                    <div class="song-info"><h3>Area 51</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music44.html" class="song" data-category="punjabi">
+                    <img src="jpg/First-Class-Punjabi-2026-20261103163627-500x500.jpg">
+                    <div class="song-info"><h3>First Class</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music45.html" class="song" data-category="punjabi">
+                    <img src="jpg/Tuu-Punjabi-2026-20261104154936-500x500.jpg">
+                    <div class="song-info"><h3>Tuu</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music46.html" class="song" data-category="punjabi">
+                    <img src="jpg/Just-Overrated-Punjabi-2026-20261104182447-500x500.jpg">
+                    <div class="song-info"><h3>CHANAN DI SOH</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music47.html" class="song" data-category="punjabi">
+                    <img src="jpg/Aaj-Di-Raat-Punjabi-2026-20261118160035-500x500.jpg">
+                    <div class="song-info"><h3>Aaj Di Raat</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music48.html" class="song" data-category="punjabi">
+                    <img src="jpg/Duaa-Punjabi-2026-20261026150723-500x500.jpg">
+                    <div class="song-info"><h3>Duaa</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music49.html" class="song" data-category="punjabi">
+                    <img src="jpg/Adiye-Punjabi-2026-20261107034732-500x500.jpg">
+                    <div class="song-info"><h3>Adiye</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music50.html" class="song" data-category="punjabi">
+                    <img src="jpg/Bhangra-Punjabi-2026-20261103180737-500x500.jpg">
+                    <div class="song-info"><h3>Bhangra</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music51.html" class="song" data-category="punjabi">
+                    <img src="jpg/The-Takeover-Punjabi-2026-20261113225207-500x500.jpg">
+                    <div class="song-info"><h3>The Takeover</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music52.html" class="song" data-category="punjabi">
+                    <img src="jpg/Tu-Chahida-Punjabi-2026-20261102211943-500x500.jpg">
+                    <div class="song-info"><h3>Tu Chahida</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music53.html" class="song" data-category="punjabi">
+                    <img src="jpg/Viah-Punjabi-2026-20261104204907-500x500.jpg">
+                    <div class="song-info"><h3>Viah</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music54.html" class="song" data-category="punjabi">
+                    <img src="jpg/Tu-Disdi-Punjabi-2026-20261109110934-500x500.jpg">
+                    <div class="song-info"><h3>Tu Disdi</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music55.html" class="song" data-category="punjabi">
+                    <img src="jpg/Lori-From-70-Syaal-Punjabi-2026-20261029192628-500x500.jpg">
+                    <div class="song-info"><h3>Lori</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music56.html" class="song" data-category="punjabi">
+                    <img src="jpg/November-Da-Fall-Punjabi-2026-20261029192725-500x500.jpg">
+                    <div class="song-info"><h3>November Da Fall</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music57.html" class="song" data-category="punjabi">
+                    <img src="jpg/Phull-Punjabi-2026-20261112104103-500x500.jpg">
+                    <div class="song-info"><h3>Phull</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music58.html" class="song" data-category="punjabi">
+                    <img src="jpg/Why-Punjabi-2026-20261106194714-500x500.jpg">
+                    <div class="song-info"><h3>Why</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music59.html" class="song" data-category="punjabi">
+                    <img src="jpg/Khowa-Na-Punjabi-2026-20261112202237-500x500.jpg">
+                    <div class="song-info"><h3>Khowa Na</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music60.html" class="song" data-category="punjabi">
+                    <img src="jpg/First-Class-Punjabi-2026-20261103163627-500x500.jpg">
+                    <div class="song-info"><h3>First Class</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music61.html" class="song" data-category="punjabi">
+                    <img src="jpg/Tuu-Punjabi-2026-20261104154936-500x500.jpg">
+                    <div class="song-info"><h3>Tuu</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music62.html" class="song" data-category="punjabi">
+                    <img src="jpg/Just-Overrated-Punjabi-2026-20261104182447-500x500.jpg">
+                    <div class="song-info"><h3>CHANAN DI SOH</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music63.html" class="song" data-category="punjabi">
+                    <img src="jpg/Never-Left-Punjabi-2026-20261112115729-500x500.jpg">
+                    <div class="song-info"><h3>Never Left</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music64.html" class="song" data-category="punjabi">
+                    <img src="jpg/GUTS-Punjabi-2026-20261111122108-500x500.jpg">
+                    <div class="song-info"><h3>GUTS</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+                <a href="music65.html" class="song" data-category="punjabi">
+                    <img src="jpg/The-Takeover-Punjabi-2026-20261113225207-500x500.jpg">
+                    <div class="song-info"><h3>Challa</h3><p>Shreya Ghoshal</p></div>
+                    <span class="play">▶</span>
+                </a>
+            </div>
+
+            <div class="pagination">
+                <a href="index.html" class="page-btn active">1</a>
+                <a href="index2.html" class="page-btn">2</a>
+                <a href="index3.html" class="page-btn">3</a>
+                <a href="index4.html" class="page-btn">4</a>
+                <a href="index5.html" class="page-btn">5</a>
+                <a href="index2.html" class="next-btn">Next ❯</a>
+            </div>
+
+            <p id="no-songs" style="display:none;color:#aaa;margin-top:20px;">
+                No songs found.
+            </p>
+        </section>
+
+        <footer>
+            <p>© 2026 Music Zone | Made with Surya</p>
+        </footer>
+    </div>
+
+    <script>
+        const songs = document.querySelectorAll(".song");
+        const title = document.getElementById("playlist-title");
+        const search = document.getElementById("search");
+        const noSongs = document.getElementById("no-songs");
+
+        function showPlaylist(category) {
+            search.value = "";
+            let count = 0;
+
+            songs.forEach(song => {
+                if (song.dataset.category === category) {
+                    song.style.display = "flex";
+                    count++;
+                } else {
+                    song.style.display = "none";
+                }
+            });
+
+            const names = {
+                haryanvi: "Haryanvi Songs",
+                punjabi: "Punjabi Songs",
+                bollywood: "Bollywood Songs",
+                sad: "Sad Songs",
+                Dhurandhar: "Dhurandhar Songs"
+            };
+
+            title.innerText = names[category] || "Songs";
+            noSongs.style.display = count ? "none" : "block";
+
+            document.getElementById("songs").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        search.addEventListener("input", function () {
+            let value = this.value.toLowerCase();
+            let count = 0;
+            title.innerText = "Search Results";
+
+            songs.forEach(song => {
+                if (song.innerText.toLowerCase().includes(value)) {
+                    song.style.display = "flex";
+                    count++;
+                } else {
+                    song.style.display = "none";
+                }
+            });
+
+            noSongs.style.display = count ? "none" : "block";
+        });
+    </script>
+</body>
+</html>

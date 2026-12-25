@@ -1,0 +1,185 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: rgb(13, 24, 23);
+    color: white;
+}
+
+.navbar {
+    height: 65px;
+    width: 100%;
+    background: rgb(9, 17, 20);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    color: #1ed760;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home {
+    color: white;
+    text-decoration: none;
+}
+
+.home:hover {
+    color: #1ed760;
+}
+
+.player {
+    width: 380px;
+    max-width: 92%;
+    margin: 45px auto;
+    padding: 25px;
+    background: rgb(9, 17, 20);
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+}
+
+.top-text {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.album {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.album img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.song-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 25px 0;
+}
+
+.song-info h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.song-info p {
+    color: #1ed760;
+    font-size: 15px;
+}
+
+.heart {
+    font-size: 28px;
+    color: #1ed760;
+}
+
+.progress-area {
+    width: 100%;
+    margin-top: 20px;
+}
+
+#progress {
+    width: 100%;
+    height: 6px;
+    accent-color: #1ed760;
+    cursor: pointer;
+    display: block;
+}
+
+.time {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin: 28px 0;
+}
+
+.controls button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.controls button:hover {
+    color: #1ed760;
+    transform: scale(1.12);
+}
+
+.controls .play-btn {
+    width: 65px;
+    height: 65px;
+    background: #1ed760;
+    color: black;
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.controls .play-btn:hover {
+    background: white;
+    color: black;
+}
+
+.volume {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #aaa;
+}
+
+#volume {
+    width: 120px;
+    accent-color: #1ed760;
+    cursor: pointer;
+}
+
+.footer {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width: 450px) {
+    .player {
+        margin-top: 30px;
+        padding: 20px;
+    }
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .song-info h2 {
+        font-size: 21px;
+    }
+}

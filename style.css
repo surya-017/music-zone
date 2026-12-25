@@ -1,0 +1,593 @@
+/* =========================================
+   MUSIC ZONE - COMPLETE STYLE.CSS
+   Theme: Spotify Dark Green
+========================================= */
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: rgb(13, 24, 23);
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    background: rgb(9, 17, 20);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    color: #1ed760;
+    font-size: 27px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo:hover {
+    color: #1fdf64;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #1ed760;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 90%;
+    max-width: 1350px;
+    margin: 35px auto;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+h3 {
+    color: #ffffff;
+}
+
+.subtitle {
+    color: #a7aaa9;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   SEARCH BAR
+========================================= */
+
+#search {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px 20px;
+    border: 1px solid #34463e;
+    outline: none;
+    border-radius: 30px;
+    background: #172421;
+    color: #ffffff;
+    font-size: 15px;
+    margin-bottom: 35px;
+    transition: 0.3s;
+}
+
+#search:focus {
+    border-color: #1ed760;
+    box-shadow: 0 0 8px rgba(30, 215, 96, 0.3);
+}
+
+#search::placeholder {
+    color: #a0aaa4;
+}
+
+/* =========================================
+   SECTION SPACING
+========================================= */
+
+section {
+    margin-bottom: 45px;
+}
+
+/* =========================================
+   PLAYLIST HORIZONTAL SCROLL
+========================================= */
+
+.playlist-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 18px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 10px 5px 20px;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: thin;
+    scrollbar-color: #1ed760 #172421;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+/* SCROLLBAR */
+
+.playlist-grid::-webkit-scrollbar {
+    height: 8px;
+}
+
+.playlist-grid::-webkit-scrollbar-track {
+    background: #172421;
+    border-radius: 20px;
+}
+
+.playlist-grid::-webkit-scrollbar-thumb {
+    background: #1ed760;
+    border-radius: 20px;
+}
+
+.playlist-grid::-webkit-scrollbar-thumb:hover {
+    background: #16b950;
+}
+
+/* PLAYLIST CARD */
+
+.playlist {
+    flex: 0 0 210px;
+    min-width: 210px;
+
+    background: #172421;
+    padding: 13px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    scroll-snap-align: start;
+
+    transition: transform 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.playlist:hover {
+    background: #263a32;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* PLAYLIST IMAGE */
+
+.playlist img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    display: block;
+
+    border-radius: 9px;
+}
+
+/* PLAYLIST TITLE */
+
+.playlist h3 {
+    font-size: 17px;
+    margin-top: 13px;
+    margin-bottom: 6px;
+}
+
+.playlist p {
+    color: #a7aaa9;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   MOVIE PLAYLIST SECTION
+========================================= */
+
+#movies-playlists {
+    margin-bottom: 45px;
+}
+
+#movies-playlists .playlist-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+/* =========================================
+   SONG LIST
+========================================= */
+
+.song-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* SONG CARD */
+
+.song {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 12px 15px;
+
+    background: #172421;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.song:hover {
+    background: #263a32;
+    border-color: #1ed760;
+    transform: translateX(4px);
+}
+
+/* SONG IMAGE */
+
+.song img {
+    width: 58px;
+    height: 58px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+/* SONG INFORMATION */
+
+.song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.song h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.song p {
+    color: #a7aaa9;
+    font-size: 13px;
+}
+
+/* PLAY ICON */
+
+.play {
+    color: #1ed760;
+    font-size: 21px;
+    padding: 8px;
+    transition: 0.3s;
+}
+
+.song:hover .play {
+    transform: scale(1.2);
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 35px 0;
+}
+
+.page-btn,
+.next-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    height: 40px;
+
+    padding: 0 15px;
+
+    background: #172421;
+    color: #ffffff;
+
+    border: 1px solid #34463e;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.page-btn:hover,
+.next-btn:hover,
+.page-btn.active {
+    background: #1ed760;
+    color: #000000;
+    border-color: #1ed760;
+}
+
+/* =========================================
+   CATEGORY BUTTONS
+========================================= */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.categories a {
+    background: #172421;
+    color: #ffffff;
+
+    padding: 10px 20px;
+
+    border-radius: 25px;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.categories a:hover {
+    background: #1ed760;
+    color: #000000;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    background: #1ed760;
+    color: #000000;
+
+    border: none;
+    padding: 11px 20px;
+
+    border-radius: 25px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #17b84f;
+    transform: scale(1.04);
+}
+
+/* =========================================
+   NO SONG FOUND
+========================================= */
+
+#no-songs {
+    color: #aaaaaa;
+    text-align: center;
+    padding: 25px;
+    font-size: 16px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    width: 100%;
+
+    background: rgb(9, 17, 20);
+
+    color: #a7aaa9;
+    text-align: center;
+
+    padding: 25px 15px;
+
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+footer p {
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .playlist {
+        flex: 0 0 190px;
+        min-width: 190px;
+    }
+
+    .navbar {
+        padding: 15px 3%;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .playlist {
+        flex: 0 0 165px;
+        min-width: 165px;
+        padding: 10px;
+    }
+
+    .playlist h3 {
+        font-size: 15px;
+    }
+
+    .playlist p {
+        font-size: 12px;
+    }
+
+    .song {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .song img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .song h3 {
+        font-size: 14px;
+    }
+
+    .song p {
+        font-size: 12px;
+    }
+
+    #search {
+        max-width: 100%;
+    }
+
+    .pagination {
+        gap: 6px;
+    }
+
+    .page-btn,
+    .next-btn {
+        min-width: 35px;
+        height: 35px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .playlist {
+        flex: 0 0 145px;
+        min-width: 145px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+}
